@@ -1,7 +1,10 @@
 # -*- encoding: utf-8 -*-
 
-require 'faraday_middleware'
 require 'hashie'
+require 'faraday'
+require 'faraday/mashify'
+require 'faraday/decode_xml'
+require 'faraday/excon'
 
 module OpenCalais
   module Connection
@@ -42,16 +45,19 @@ module OpenCalais
 
     def connection(options={})
       opts = merge_default_options(options)
-      FaradayMiddleware::Mashify.mash_class = HashieWrapper
+
       Faraday::Connection.new(opts) do |connection|
         connection.request  :url_encoded
-        connection.response :mashify
+
+        # Use faraday-mashify gem for converting responses to Hashie::Mash
+        connection.response :mashify, mash_class: HashieWrapper
         connection.response :logger if ENV['DEBUG']
         connection.response :raise_error
 
         if opts[:headers][OpenCalais::HEADERS[:output_format]] == OpenCalais::OUTPUT_FORMATS[:json]
           connection.response :json, :content_type => /\bjson$/
         else
+          # Use faraday-decode_xml gem for XML responses
           connection.response :xml
         end
 

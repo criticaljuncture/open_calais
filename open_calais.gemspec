@@ -18,16 +18,15 @@ Gem::Specification.new do |gem|
   gem.test_files    = gem.files.grep(%r{^(test|spec|features)/})
   gem.require_paths = ["lib"]
 
-  gem.add_runtime_dependency('faraday')
-  gem.add_runtime_dependency('faraday_middleware')
-  gem.add_runtime_dependency('multi_json')
-  gem.add_runtime_dependency('multi_xml')
-  gem.add_runtime_dependency('excon')
-  gem.add_runtime_dependency('hashie')
-  gem.add_runtime_dependency('activesupport')
+  gem.add_dependency 'faraday', '~> 2.0'
+  gem.add_dependency 'faraday-mashify'
+  gem.add_dependency 'faraday-decode_xml'
+  gem.add_dependency 'faraday-excon'
+  gem.add_dependency 'hashie'
+  gem.add_dependency 'activesupport'
 
-  gem.add_development_dependency('rake')
-  gem.add_development_dependency('minitest')
-  gem.add_development_dependency('simplecov')
-  gem.add_development_dependency('coveralls')
+  gem.add_development_dependency 'rake'
+  gem.add_development_dependency 'minitest'
+  gem.add_development_dependency 'simplecov'
+  gem.add_development_dependency 'coveralls'
 end
